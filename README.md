@@ -29,7 +29,7 @@ View your app in AI Studio: https://ai.studio/apps/drive/1low508IJVxSkcXPRRM9qkZ
 
 Rules for every edition:
 - Real stories need a source link and a `check`: `official` (compared with the official source), `opened` (full article read) or `summary` (search summary only).
-- Only `wire` is made up. The page labels it.
+- Only `wire` and `fringe.ours` are made up. The page labels both.
 - No invented quotes from real people, and no jokes in `straight`.
 
 The earlier music community page is now `community.html`.

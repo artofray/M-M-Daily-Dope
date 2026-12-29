@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Daily Dope</title>
-<meta name="claude:search" content="A one-page daily newspaper with real weather, local, science, space, music, AI and cannabis news, told with humor by a cast of cartoon weather characters. Readers scan or listen to the edition, open each source, and see how well each story was checked. Bright poster look in marigold, green and pink. Also: morning brief, good news network, news digest.">
+<meta name="claude:search" content="A one-page daily newspaper with real weather, local, science, space, music, AI and cannabis news plus a fringe column, told with humor by a cast of cartoon weather characters. Readers scan or listen to the edition, open each source, and see how well each story was checked. Bright poster look in marigold, green and pink. Also: morning brief, good news network, news digest.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Shrikhand&display=swap">
 <style>
 :root{--sun:#ffb728;--hot:#e8336d;--leaf:#12613a;--deep:#0b3324;--night:#1a1240;--ink:#14231b;--paper:#fffdf6}
@@ -27,7 +27,7 @@ a{color:inherit;text-underline-offset:3px}
 .rays,.land{position:absolute;left:0;width:100%;z-index:-1}
 .rays{inset:0;height:100%}
 .land{bottom:0;height:46%}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;font-weight:700}
+.top{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;font-weight:700}
 .top p{margin:0}
 button{font:800 16px/1 'Hanken Grotesk',system-ui,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:99px;background:var(--deep);color:#fff;cursor:pointer}
 button:hover{background:#000}
@@ -83,6 +83,13 @@ button:hover{background:#000}
 .wire>img{position:absolute;left:14px;bottom:100%;height:205px;margin-bottom:-14px}
 .wire h3{font:400 30px/1.08 Shrikhand,'Cooper Black',serif}
 
+.motto{font-weight:800;font-size:clamp(16px,2vw,22px);margin:10px 0 0;max-width:none}
+/* fringe */
+.fringe{background:var(--night);color:#fff}
+.fringe h2{color:var(--sun);margin-bottom:28px}
+.fringe .three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 4vw;margin-bottom:22px}
+.fringe h3{border-top:3px solid var(--sun);padding-top:14px}
+
 /* you */
 .you{background:var(--paper)}
 .you .in{display:grid;grid-template-columns:1fr 1fr;gap:30px 6vw}
@@ -93,7 +100,7 @@ button:hover{background:#000}
 .foot p:last-child{margin:0}
 
 @media(max-width:760px){
- .lead,.straight .in,.sky .in,.good .in,.desk .in,.weed .in,.you .in{grid-template-columns:minmax(0,1fr)}
+ .lead,.straight .in,.sky .in,.good .in,.desk .in,.weed .in,.you .in,.fringe .three{grid-template-columns:minmax(0,1fr)}
  .words{padding-bottom:0}
  .gale{height:400px;margin-bottom:-90px}
  .days .in{grid-template-columns:1fr 1fr}
@@ -108,7 +115,7 @@ button:hover{background:#000}
  <svg class="land" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C120 60 230 70 340 130S560 60 680 90 880 20 1000 80V300H0Z" fill="#f58a2c"/><path d="M0 200C140 130 260 150 400 185S640 120 760 150 920 110 1000 150V300H0Z" fill="#3b9a4c"/><path d="M0 250C180 195 320 215 480 240S780 190 1000 225V300H0Z" fill="#12613a"/></svg>
  <div class="in">
   <div class="top"><p data-t="date"></p><button id="listen" type="button" hidden>Listen to today’s paper</button></div>
-  <h1 class="mast">The Daily Dope</h1>
+  <h1 class="mast">The Daily Dope</h1><p class="motto">More truth resides in the outer realms of sanity</p>
   <div class="lead"><div class="words"><h2 data-t="lead.title"></h2><p class="by" data-t="lead.by"></p><div data-p="lead.text"></div><p class="src" data-s="lead"></p></div>
   <img class="gale" data-cast="lead" alt=""></div>
  </div>
@@ -119,7 +126,8 @@ button:hover{background:#000}
 <section class="band sky"><canvas id="stars" aria-hidden="true"></canvas><div class="in"><div><h2 data-t="sky.title"></h2><span class="big" data-t="sky.big"></span><p data-t="sky.bigNote"></p><div data-p="sky.text"></div><p class="src" data-s="sky"></p></div><article class="voice"><img data-cast="voice" alt=""><h3 data-t="voice.title"></h3><div data-p="voice.text"></div><p class="src" data-s="voice"></p></article></div></section>
 <section class="band good"><div class="in"><h2 data-t="goodTitle"></h2><div id="good" style="display:contents"></div></div></section>
 <section class="band desk"><div class="in"><article><h2 data-t="music.title"></h2><div data-p="music.text"></div><p class="src" data-s="music"></p></article><article><h2 data-t="machines.title"></h2><div data-p="machines.text"></div><p class="src" data-s="machines"></p></article><img class="dave" data-cast="music" alt=""></div></section>
-<section class="band weed"><svg class="leafs" viewBox="-100 -120 200 200" aria-hidden="true"><g id="leaf" fill="#3b9a4c"></g></svg><div class="in"><article><h2 data-t="weed.title"></h2><div data-p="weed.text"></div><p class="src" data-s="weed"></p></article><article class="wire"><img data-cast="wire" alt=""><h3 data-t="wire.title"></h3><div data-p="wire.text"></div><p class="src"><b>Made up in Weedland.</b> Everything else here is real.</p></article></div></section>
+<section class="band weed"><svg class="leafs" viewBox="-100 -120 200 200" aria-hidden="true"><g id="leaf" fill="#3b9a4c"></g></svg><div class="in"><article><h2 data-t="weed.title"></h2><div data-p="weed.text"></div><p class="src" data-s="weed"></p></article><article class="wire"><img data-cast="wire" alt=""><h3 data-t="wire.title"></h3><div data-p="wire.text"></div><p class="src"><b>Made up in Weedland.</b></p></article></div></section>
+<section class="band fringe"><div class="in"><h2 data-t="fringe.title"></h2><div class="three"><article><h3>What’s known</h3><div data-p="fringe.known"></div></article><article><h3>What’s believed</h3><div data-p="fringe.believed"></div></article><article><h3>What we made up</h3><div data-p="fringe.ours"></div></article></div><p class="src" data-s="fringe"></p></div></section>
 <section class="band you"><div class="in"><article><h2 data-t="you.title"></h2><div data-p="you.text"></div></article><article><h2 data-t="ask.title"></h2><div data-p="ask.text"></div></article></div></section>
 </main>
 <footer class="band foot"><div class="in"><p data-t="checked"></p><p>Weather here is for planning, not for emergencies. In danger, follow official warnings and local officials.</p></div></footer>
@@ -141,7 +149,7 @@ try{
  $('#days').replaceChildren(...d.days.map(x=>{const e=el('div','','day');e.append(el('b',x.name),el('i',x.temp),el('span',x.sky));return e}));
  $('#good').replaceChildren(...d.good.map(g=>{const a=el('article'),p=el('p','','src');source(p,g);a.append(el('h3',g.title),...g.text.map(t=>el('p',t)),p);return a}));
  const b=$('#listen'),S=self.speechSynthesis;
- if(S){b.hidden=false;const lines=[`The Daily Dope. ${d.date}.`,...['lead','straight','sky','voice'].flatMap(k=>[d[k].title,...d[k].text]),d.goodTitle,...d.good.flatMap(g=>[g.title,...g.text]),...['music','machines','weed'].flatMap(k=>[d[k].title,...d[k].text]),'And now, something we made up in Weedland.',d.wire.title,...d.wire.text,d.you.title,...d.you.text,d.ask.title,...d.ask.text];
+ if(S){b.hidden=false;const lines=[`The Daily Dope. ${d.date}.`,...['lead','straight','sky','voice'].flatMap(k=>[d[k].title,...d[k].text]),d.goodTitle,...d.good.flatMap(g=>[g.title,...g.text]),...['music','machines','weed'].flatMap(k=>[d[k].title,...d[k].text]),'And now, something we made up in Weedland.',d.wire.title,...d.wire.text,'From the fringe.',d.fringe.title,'What’s known.',...d.fringe.known,'What’s believed.',...d.fringe.believed,'What we made up.',...d.fringe.ours,d.you.title,...d.you.text,d.ask.title,...d.ask.text];
   let on=false;const stop=()=>{on=false;S.cancel();b.textContent='Listen to today’s paper'};
   b.onclick=()=>{if(on)return stop();S.cancel();on=true;b.textContent='Stop';lines.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);if(i===lines.length-1)u.onend=()=>on&&stop();S.speak(u)})};addEventListener('pagehide',()=>S.cancel())}
 }catch{$('[data-t="lead.title"]').textContent='Today’s paper didn’t load. Reload the page to try again.'}
