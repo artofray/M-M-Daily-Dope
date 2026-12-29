@@ -1,104 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Oasis - Operating System</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --oasis-cyan: #06b6d4;
-        --oasis-gold: #f59e0b;
-        --oasis-dark: #020617;
-      }
-      
-      body {
-        font-family: 'Rajdhani', sans-serif;
-        background-color: #000;
-        background-image: 
-          radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
-          url('https://grainy-gradients.vercel.app/noise.svg');
-        color: #e2e8f0;
-        overflow: hidden;
-      }
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Daily Dope</title>
+<meta name="claude:search" content="A one-page daily newspaper with real weather, local, science, space, music, AI and cannabis news, told with humor by a cast of cartoon weather characters. Readers scan or listen to the edition, open each source, and see how well each story was checked. Bright poster look in marigold, green and pink. Also: morning brief, good news network, news digest.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Shrikhand&display=swap">
+<style>
+:root{--sun:#ffb728;--hot:#e8336d;--leaf:#12613a;--deep:#0b3324;--night:#1a1240;--ink:#14231b;--paper:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.mast{font-family:Shrikhand,'Cooper Black',Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:800;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:auto}
+.band{position:relative;overflow:hidden;padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.src{font-size:14px;line-height:1.4;margin:0}
+.src b{font-weight:800}
+.by{font-weight:800;margin:0 0 10px}
 
-      /* HUD Scrollbar */
-      ::-webkit-scrollbar {
-        width: 4px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #020617; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--oasis-cyan); 
-        box-shadow: 0 0 10px var(--oasis-cyan);
-      }
+/* front page */
+.front{position:relative;overflow:hidden;background:var(--sun);padding:20px max(5vw,16px) 0;isolation:isolate}
+.rays,.land{position:absolute;left:0;width:100%;z-index:-1}
+.rays{inset:0;height:100%}
+.land{bottom:0;height:46%}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;font-weight:700}
+.top p{margin:0}
+button{font:800 16px/1 'Hanken Grotesk',system-ui,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:99px;background:var(--deep);color:#fff;cursor:pointer}
+button:hover{background:#000}
+.mast{font-size:clamp(40px,11.6vw,158px);line-height:.95;color:var(--deep);margin:14px 0 0 -.03em;white-space:nowrap}
+.lead{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:0 3vw}
+.words{padding:clamp(18px,3vw,40px) 0 34px;align-self:start}
+.words h2{font-size:clamp(32px,4.4vw,52px);color:#b3164b;margin-bottom:16px}
+.words p{font-size:18px;max-width:46ch}
+.gale{display:block;height:clamp(380px,45vw,600px);max-width:none;justify-self:center;margin-bottom:-22%;filter:drop-shadow(-14px 10px 0 #0b332433)}
+.days{position:relative;margin:0 calc(-1*max(5vw,16px));padding:26px max(5vw,16px) 30px;background:var(--deep);color:#fff}
+.days .in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.day b{display:block;font-size:17px}
+.day i{font:400 clamp(44px,6vw,74px)/1 Shrikhand,'Cooper Black',serif;color:var(--sun);display:block;margin:4px 0}
+.day span{display:block;line-height:1.35}
 
-      /* Text Glow Utilities */
-      .text-glow-cyan { text-shadow: 0 0 8px rgba(6, 182, 212, 0.8); }
-      .text-glow-gold { text-shadow: 0 0 8px rgba(245, 158, 11, 0.8); }
+/* straight talk */
+.straight{background:var(--paper)}
+.straight .in{display:grid;grid-template-columns:auto 1fr 1fr;gap:20px 5vw;align-items:end}
+.straight .band{padding-bottom:0}
+.jac{height:380px;display:block;margin-bottom:calc(-1*clamp(40px,6vw,84px))}
+.straight h2{margin-bottom:16px}
+.big{white-space:nowrap;font:400 clamp(56px,7.6vw,104px)/.9 Shrikhand,'Cooper Black',serif;color:var(--hot);display:block}
+.col{align-self:center}
 
-      /* Panel Styles */
-      .hud-panel {
-        background: rgba(2, 6, 23, 0.7);
-        border: 1px solid rgba(6, 182, 212, 0.3);
-        box-shadow: 0 0 15px rgba(6, 182, 212, 0.1), inset 0 0 20px rgba(6, 182, 212, 0.05);
-        backdrop-filter: blur(10px);
-        position: relative;
-      }
-      
-      .hud-panel-gold {
-        border-color: rgba(245, 158, 11, 0.3);
-        box-shadow: 0 0 15px rgba(245, 158, 11, 0.1), inset 0 0 20px rgba(245, 158, 11, 0.05);
-      }
+/* sky */
+.sky{background:linear-gradient(#0d0a2b,#33206b 62%,#8c2f79);color:#fff}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky .in{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px 6vw;align-items:center}
+.sky h2{margin-bottom:18px}
+.sky .big{color:var(--sun);font-size:clamp(50px,8.6vw,118px)}
+.voice{background:var(--paper);color:var(--ink);border-radius:28px;padding:30px 28px 26px;margin-top:120px;position:relative}
+.voice img{position:absolute;right:20px;bottom:100%;height:190px;margin-bottom:-1px}
 
-      /* Tech Corners (pseudo-elements) */
-      .tech-corners::before, .tech-corners::after {
-        content: '';
-        position: absolute;
-        width: 8px;
-        height: 8px;
-        border: 2px solid var(--oasis-cyan);
-        transition: all 0.3s ease;
-      }
-      .tech-corners::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
-      .tech-corners::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+/* good news */
+.good{background:var(--hot);color:#fff}
+.good .in{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 6vw}
+.good h2{grid-column:1/-1}
+.good article{border-top:3px solid #fff;padding-top:16px}
 
-      .tech-corners-gold::before, .tech-corners-gold::after {
-        border-color: var(--oasis-gold);
-      }
+/* desk: music and machines */
+.desk{background:var(--sun)}
+.desk .in{display:grid;grid-template-columns:1fr 1fr auto;gap:30px 4vw;align-items:end}
+.desk article{align-self:center}
+.desk h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:12px;color:var(--deep)}
+.dave{height:430px;display:block;margin-bottom:calc(-1*clamp(40px,6vw,84px))}
 
-      /* Scanline Effect */
-      .scanlines {
-        background: linear-gradient(
-          to bottom,
-          rgba(255,255,255,0),
-          rgba(255,255,255,0) 50%,
-          rgba(0,0,0,0.2) 50%,
-          rgba(0,0,0,0.2)
-        );
-        background-size: 100% 4px;
-        pointer-events: none;
-      }
+/* weedland */
+.weed{background:var(--leaf);color:#fff}
+.weed .leafs{position:absolute;right:-6%;top:-12%;width:56%;opacity:.35}
+.weed .in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px 6vw;align-items:center}
+.weed h2{margin-bottom:16px}
+.wire{background:#d9f27a;color:var(--deep);border-radius:28px;padding:30px 28px;position:relative;margin-top:150px}
+.wire>img{position:absolute;left:14px;bottom:100%;height:205px;margin-bottom:-14px}
+.wire h3{font:400 30px/1.08 Shrikhand,'Cooper Black',serif}
 
-      .font-mono { font-family: 'JetBrains Mono', monospace; }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "recharts": "https://esm.sh/recharts@^3.7.0"
-  }
+/* you */
+.you{background:var(--paper)}
+.you .in{display:grid;grid-template-columns:1fr 1fr;gap:30px 6vw}
+.you h2{color:#b3164b;margin-bottom:14px}
+.you p{font-size:19px}
+.foot{background:var(--deep);color:#fff;padding-block:34px}
+.foot p{max-width:84ch;font-size:15px}
+.foot p:last-child{margin:0}
+
+@media(max-width:760px){
+ .lead,.straight .in,.sky .in,.good .in,.desk .in,.weed .in,.you .in{grid-template-columns:minmax(0,1fr)}
+ .words{padding-bottom:0}
+ .gale{height:400px;margin-bottom:-90px}
+ .days .in{grid-template-columns:1fr 1fr}
+ .jac{height:300px;order:3;justify-self:center;margin-top:10px}
+ .dave{height:340px;justify-self:center}
+ .weed .leafs{width:110%}
 }
-</script>
-</head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+@media(prefers-reduced-motion:no-preference){.gale{animation:in .9s cubic-bezier(.2,1.2,.4,1) both}@keyframes in{from{transform:translateX(60%) rotate(8deg);opacity:0}}}
+</style></head><body>
+<header class="front">
+ <svg class="rays" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g id="rays" fill="#ffd15c"></g><circle cx="740" cy="430" r="190" fill="#ffe9a3"/></svg>
+ <svg class="land" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C120 60 230 70 340 130S560 60 680 90 880 20 1000 80V300H0Z" fill="#f58a2c"/><path d="M0 200C140 130 260 150 400 185S640 120 760 150 920 110 1000 150V300H0Z" fill="#3b9a4c"/><path d="M0 250C180 195 320 215 480 240S780 190 1000 225V300H0Z" fill="#12613a"/></svg>
+ <div class="in">
+  <div class="top"><p data-t="date"></p><button id="listen" type="button" hidden>Listen to today’s paper</button></div>
+  <h1 class="mast">The Daily Dope</h1>
+  <div class="lead"><div class="words"><h2 data-t="lead.title"></h2><p class="by" data-t="lead.by"></p><div data-p="lead.text"></div><p class="src" data-s="lead"></p></div>
+  <img class="gale" data-cast="lead" alt=""></div>
+ </div>
+ <div class="days"><div class="in" id="days"></div></div>
+</header>
+<main>
+<section class="band straight"><div class="in"><img class="jac" data-cast="straight" alt=""><div class="col"><h2 data-t="straight.title"></h2><span class="big" data-t="straight.big"></span><p data-t="straight.bigNote"></p></div><div class="col"><div data-p="straight.text"></div><p class="src" data-s="straight"></p></div></div></section>
+<section class="band sky"><canvas id="stars" aria-hidden="true"></canvas><div class="in"><div><h2 data-t="sky.title"></h2><span class="big" data-t="sky.big"></span><p data-t="sky.bigNote"></p><div data-p="sky.text"></div><p class="src" data-s="sky"></p></div><article class="voice"><img data-cast="voice" alt=""><h3 data-t="voice.title"></h3><div data-p="voice.text"></div><p class="src" data-s="voice"></p></article></div></section>
+<section class="band good"><div class="in"><h2 data-t="goodTitle"></h2><div id="good" style="display:contents"></div></div></section>
+<section class="band desk"><div class="in"><article><h2 data-t="music.title"></h2><div data-p="music.text"></div><p class="src" data-s="music"></p></article><article><h2 data-t="machines.title"></h2><div data-p="machines.text"></div><p class="src" data-s="machines"></p></article><img class="dave" data-cast="music" alt=""></div></section>
+<section class="band weed"><svg class="leafs" viewBox="-100 -120 200 200" aria-hidden="true"><g id="leaf" fill="#3b9a4c"></g></svg><div class="in"><article><h2 data-t="weed.title"></h2><div data-p="weed.text"></div><p class="src" data-s="weed"></p></article><article class="wire"><img data-cast="wire" alt=""><h3 data-t="wire.title"></h3><div data-p="wire.text"></div><p class="src"><b>Made up in Weedland.</b> Everything else here is real.</p></article></div></section>
+<section class="band you"><div class="in"><article><h2 data-t="you.title"></h2><div data-p="you.text"></div></article><article><h2 data-t="ask.title"></h2><div data-p="ask.text"></div></article></div></section>
+</main>
+<footer class="band foot"><div class="in"><p data-t="checked"></p><p>Weather here is for planning, not for emergencies. In danger, follow official warnings and local officials.</p></div></footer>
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const svg=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e)};
+for(let i=0;i<18;i++){const a=i*20*Math.PI/180,b=a+.17,R=1400;svg($('#rays'),'path',{d:`M740 430L${740+Math.cos(a)*R} ${430+Math.sin(a)*R}L${740+Math.cos(b)*R} ${430+Math.sin(b)*R}Z`})}
+[0,32,-32,66,-66,104,-104].forEach((r,i)=>{const L=[112,100,100,78,78,46,46][i],w=L*.13;let d='M0 0';for(let k=1;k<=9;k++){const y=-L*k/10,x=w*Math.sin(Math.PI*k/10.5)+3;d+=`L${x+4} ${y-2}L${x-1} ${y-4}`}d+=`L0 ${-L}`;for(let k=9;k;k--){const y=-L*k/10,x=w*Math.sin(Math.PI*k/10.5)+3;d+=`L${-x+1} ${y-4}L${-x-4} ${y-2}`}svg($('#leaf'),'path',{d:d+'Z',transform:`rotate(${r})`})});
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const how={official:'Checked against the official source.',summary:'From a search summary. I couldn’t open the full article.',opened:'I read the full article.'};
+const source=(p,s)=>{const l=(s.sources||[]).filter(x=>/^https:\/\//.test(x.url));p.replaceChildren(el('b',how[s.check]||''));l.forEach((x,i)=>{p.append(i?', ':' ');const a=el('a',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';p.append(a)})};
+const at=(o,k)=>k.split('.').reduce((v,n)=>v?.[n],o);
+try{
+ const r=await fetch('./edition.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+ $$('[data-t]').forEach(e=>e.textContent=at(d,e.dataset.t)??'');
+ $$('[data-p]').forEach(e=>e.replaceChildren(...(at(d,e.dataset.p)||[]).map(t=>el('p',t))));
+ $$('[data-s]').forEach(e=>source(e,d[e.dataset.s]||{}));
+ $$('[data-cast]').forEach(e=>{const c=d[e.dataset.cast]?.cast;e.onerror=()=>e.hidden=true;if(/^[a-z0-9]+$/.test(c||''))e.src=`./cast/${c}.webp`;else e.hidden=true});
+ $('#days').replaceChildren(...d.days.map(x=>{const e=el('div','','day');e.append(el('b',x.name),el('i',x.temp),el('span',x.sky));return e}));
+ $('#good').replaceChildren(...d.good.map(g=>{const a=el('article'),p=el('p','','src');source(p,g);a.append(el('h3',g.title),...g.text.map(t=>el('p',t)),p);return a}));
+ const b=$('#listen'),S=self.speechSynthesis;
+ if(S){b.hidden=false;const lines=[`The Daily Dope. ${d.date}.`,...['lead','straight','sky','voice'].flatMap(k=>[d[k].title,...d[k].text]),d.goodTitle,...d.good.flatMap(g=>[g.title,...g.text]),...['music','machines','weed'].flatMap(k=>[d[k].title,...d[k].text]),'And now, something we made up in Weedland.',d.wire.title,...d.wire.text,d.you.title,...d.you.text,d.ask.title,...d.ask.text];
+  let on=false;const stop=()=>{on=false;S.cancel();b.textContent='Listen to today’s paper'};
+  b.onclick=()=>{if(on)return stop();S.cancel();on=true;b.textContent='Stop';lines.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);if(i===lines.length-1)u.onend=()=>on&&stop();S.speak(u)})};addEventListener('pagehide',()=>S.cancel())}
+}catch{$('[data-t="lead.title"]').textContent='Today’s paper didn’t load. Reload the page to try again.'}
+const c=$('#stars'),stars=()=>{const w=c.clientWidth,h=c.clientHeight,q=Math.min(devicePixelRatio||1,2);c.width=w*q;c.height=h*q;const g=c.getContext('2d');g.scale(q,q);let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<w*h/260;i++){const t=R(),band=R()<.7,x=t*w,y=band?h*(.95-.8*t)+(R()+R()+R()-1.5)*h*.24:R()*h;g.globalAlpha=.15+R()*.6;g.fillStyle=R()>.75?'#ffd9a0':'#fff';g.beginPath();g.arc(x,y,.3+R()**6*1.7,0,7);g.fill()}};
+const seen=new ResizeObserver(stars);seen.observe(c);
+</script></body></html>

@@ -18,3 +18,18 @@ View your app in AI Studio: https://ai.studio/apps/drive/1low508IJVxSkcXPRRM9qkZ
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## The Daily Dope
+
+`index.html` is the newspaper. It reads one file, `public/edition.json`, and shows it.
+
+1. Copy `edition.example.json` to `public/edition.json` and write the day's stories.
+2. Put character pictures in `public/cast/`, named like `gale.webp`. Both stay out of git.
+3. Run `npm run dev`.
+
+Rules for every edition:
+- Real stories need a source link and a `check`: `official` (compared with the official source), `opened` (full article read) or `summary` (search summary only).
+- Only `wire` is made up. The page labels it.
+- No invented quotes from real people, and no jokes in `straight`.
+
+The earlier music community page is now `community.html`.
