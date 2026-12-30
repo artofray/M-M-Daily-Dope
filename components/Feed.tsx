@@ -117,7 +117,7 @@ export const Feed: React.FC = () => {
                      </button>
                   ) : (
                      <button className="text-xs text-cyan-700 hover:text-cyan-400 uppercase tracking-widest font-bold">
-                        View Details >
+                        View Details &gt;
                      </button>
                   )}
                 </div>

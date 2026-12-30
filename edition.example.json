@@ -1,0 +1,192 @@
+{
+ "date": "Tuesday, December 29, 2026",
+ "checked": "Example edition. Copy this file to edition.json and write your own.",
+ "lead": {
+  "cast": "gale",
+  "check": "official",
+  "title": "This WAS in the forecast",
+  "by": "Captain Gale Force, reporting with unusual accuracy",
+  "text": [
+   "Your local forecast goes here."
+  ],
+  "sources": [
+   {
+    "name": "National Weather Service",
+    "url": "https://www.weather.gov/"
+   }
+  ]
+ },
+ "days": [
+  {
+   "name": "Tonight",
+   "temp": "26°",
+   "sky": "Example"
+  }
+ ],
+ "straight": {
+  "cast": "jacquie",
+  "check": "official",
+  "title": "No jokes on this one: the Sierra is getting buried",
+  "big": "6–9 feet",
+  "bigNote": "of snow expected above 7,000 feet around Lake Tahoe",
+  "text": [
+   "Blizzard warnings run until 4 a.m. Saturday for the Sierra Nevada, including Interstate 80 and Lake Tahoe. Wind gusts could reach 70 to 80 miles an hour along the northern Sierra.",
+   "If you know someone driving through this week, call them today. The kindest thing you can do is talk them into waiting."
+  ],
+  "sources": [
+   {
+    "name": "Reno warnings",
+    "url": "https://www.weather.gov/rev/"
+   },
+   {
+    "name": "Sacramento warnings",
+    "url": "https://www.weather.gov/sto/"
+   }
+  ]
+ },
+ "sky": {
+  "check": "summary",
+  "title": "One telescope, less than a day, and the heart of our galaxy",
+  "big": "300 million",
+  "bigNote": "stars, and more, in a single picture",
+  "text": [
+   "NASA’s new Roman Space Telescope shared its first images on December 7. One looks straight into the center of the Milky Way.",
+   "It’s stitched from 28 views into a 10-gigapixel picture. You live in that neighborhood. Act like it."
+  ],
+  "sources": [
+   {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/"
+   }
+  ]
+ },
+ "voice": {
+  "cast": "ragina",
+  "check": "summary",
+  "title": "Two years on, a brain implant still does its job",
+  "text": [
+   "A person with ALS has an implant that decodes their attempts to speak. Researchers report that it kept working for more than two years, even as the brain signals it reads got weaker.",
+   "It’s one person in one study. It’s also a very good reason to keep building."
+  ],
+  "sources": [
+   {
+    "name": "ALS News Today",
+    "url": "https://alsnewstoday.com/news/brain-computer-interface-decodes-speech-long-term-als-patient/"
+   }
+  ]
+ },
+ "goodTitle": "People doing people right",
+ "good": [
+  {
+   "check": "summary",
+   "title": "A 120-year-old train depot is coming back to life",
+   "text": [
+    "In Grand Junction, Colorado, neighbors are restoring Union Depot. A $250,000 state grant, announced in January, helps with the roof, and they hope to reopen in fall 2027. Old buildings can have second acts. Take notes, Ohio."
+   ],
+   "sources": [
+    {
+     "name": "KJCT",
+     "url": "https://kjct8.com/news/positively-colorado/ending-2026-on-a-positive-note-heres-our-feel-good-story-of-the-year"
+    },
+    {
+     "name": "Construction Reporter",
+     "url": "https://constructionreporter.com/120-year-old-historic-depot-in-grand-junction-gets-funding-for-upgrade-work/"
+    }
+   ]
+  }
+ ],
+ "music": {
+  "cast": "dave",
+  "check": "summary",
+  "title": "TIDAL shows fully AI songs the door",
+  "text": [
+   "Since December 9, TIDAL rejects new songs it decides were made entirely by AI, and it’s removing the ones it already has. Artists who use AI as a tool can stay.",
+   "If you release music made with AI, keep proof of what you did yourself: stems, lyrics and session files."
+  ],
+  "sources": [
+   {
+    "name": "TIDAL’s policy",
+    "url": "https://www.tidal.com/ai-policy"
+   },
+   {
+    "name": "DJ Mag",
+    "url": "https://djmag.com/news/tidal-bans-ai-generated-music"
+   }
+  ]
+ },
+ "machines": {
+  "check": "summary",
+  "title": "New rules for robots start Friday",
+  "text": [
+   "Several states have AI laws that begin January 1, including Colorado, New York and California. Lists disagree on the exact count.",
+   "Colorado’s cover AI used in big decisions about people, and public chatbots. If you’re building one, that means you."
+  ],
+  "sources": [
+   {
+    "name": "Morrison Foerster calendar",
+    "url": "https://www.mofo.com/resources/insights/261202-us-ai-laws-2027-regulatory-calendar"
+   }
+  ]
+ },
+ "weed": {
+  "check": "summary",
+  "title": "Hemp got complicated. Check before you buy or sell.",
+  "text": [
+   "Reports say a federal cap of 0.4 milligrams of THC per container began December 11, and Ohio’s own hemp limits began in March.",
+   "The sources disagree on some details, and several are shops with something to sell. Ask Ohio’s Division of Cannabis Control before you make a business decision."
+  ],
+  "sources": [
+   {
+    "name": "Hemp Law Group",
+    "url": "https://www.hemplawgroup.com/news/federal-hemp-ban-2026-where-things-stand"
+   },
+   {
+    "name": "Spectrum News Ohio",
+    "url": "https://spectrumnews1.com/oh/columbus/news/2026/11/25/ohio-hemp-federal-ban"
+   }
+  ]
+ },
+ "wire": {
+  "cast": "apothis",
+  "title": "Volcano returns celebrity’s mask, cites plastic",
+  "text": [
+   "Barnaby Bright, America’s Nicest Man, jumped in Tuesday. The volcano kept the man and spat out the mask.",
+   "“I have standards,” it said. The mask has signed for two seasons."
+  ]
+ },
+ "you": {
+  "title": "One thing today",
+  "text": [
+   "One small job for today."
+  ]
+ },
+ "ask": {
+  "title": "One question",
+  "text": [
+   "Something worth answering."
+  ]
+ },
+ "fringe": {
+  "check": "summary",
+  "title": "Have you been here before?",
+  "known": [
+   "Since 1961, researchers at the University of Virginia have studied young children who say they remember an earlier life. In a review of 123 cases, the typical gap between that person’s death and the child’s birth was 15 months."
+  ],
+  "believed": [
+   "Many people and several religions hold that we live more than once. The children’s stories don’t prove it. Even the project’s founder warned that “past lives” recalled under hypnosis are nearly all imaginary."
+  ],
+  "ours": [
+   "Weedland’s Department of Returning Souls asks that you bring back your library books. Some of you are on your ninth renewal."
+  ],
+  "sources": [
+   {
+    "name": "University of Virginia",
+    "url": "https://med.virginia.edu/perceptual-studies/"
+   },
+   {
+    "name": "on hypnosis",
+    "url": "https://med.virginia.edu/perceptual-studies/concerns-about-hypnotic-regression/"
+   }
+  ]
+ }
+}
